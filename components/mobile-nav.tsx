@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { signOutAction } from "@/app/actions/auth";
 import { Nav } from "@/components/nav";
 import { buttonClass } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import type { SessionUser } from "@/lib/auth";
 
 export function MobileNav({ user }: { user: SessionUser }) {
@@ -86,12 +87,13 @@ export function MobileNav({ user }: { user: SessionUser }) {
               <p className="truncate text-[0.8125rem] text-muted">{user.email}</p>
             ) : null}
             <form action={signOutAction} className="mt-3">
-              <button
-                type="submit"
-                className={buttonClass("secondary", "small")}
+              <SubmitButton
+                variant="secondary"
+                size="small"
+                pendingLabel="Keluar..."
               >
                 Keluar
-              </button>
+              </SubmitButton>
             </form>
           </div>
         </div>

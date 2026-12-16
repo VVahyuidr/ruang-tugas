@@ -186,12 +186,12 @@ Aturan turunan:
 ## 8. Autentikasi
 
 - `@supabase/ssr` membuat klien dengan `getAll` dan `setAll` pada cookie Next.js.
-- Proxy memakai `getClaims()` dan meneruskan cookie yang disegarkan. `getSession()` tidak dipakai untuk otorisasi.
+- Proxy memakai `getClaims()` dan meneruskan cookie yang disegarkan beserta header cache privat dari `@supabase/ssr`. `getSession()` tidak dipakai untuk otorisasi.
 - Halaman terlindungi memakai `getClaims()` lagi di server. Pemeriksaan di browser bukan pengganti.
 - Server Action memakai `requireUser()` sebelum menyentuh data.
 - Daftar memakai `signUp` dengan `emailRedirectTo` ke `/auth/confirm?next=/dashboard`.
 - Lupa kata sandi memakai `resetPasswordForEmail` dengan redirect ke `/auth/confirm?next=/reset-password`.
-- `/auth/confirm` menerima `code` (PKCE) atau `token_hash` dan `type`, lalu memanggil `exchangeCodeForSession` atau `verifyOtp`.
+- `/auth/confirm` menerima `code` (PKCE) atau `token_hash` dan `type`, lalu memanggil `exchangeCodeForSession` atau `verifyOtp`. Respons konfirmasi memakai header cache privat karena menulis cookie sesi.
 - Parameter `next` dibatasi ke path internal. Nilai yang diawali `//` atau berisi skema ditolak.
 - Setelah masuk, tema dari profil disalin ke cookie `rt-theme` agar halaman berikutnya dirender dengan tema yang benar.
 

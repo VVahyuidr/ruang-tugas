@@ -3,6 +3,7 @@ import { signOutAction } from "@/app/actions/auth";
 import { ProfileForm } from "@/components/settings/profile-form";
 import { ThemeForm } from "@/components/settings/theme-form";
 import { PageHeader } from "@/components/ui/page-header";
+import { SubmitButton } from "@/components/ui/submit-button";
 import { requireUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
@@ -52,9 +53,13 @@ export default async function SettingsPage() {
               </div>
             </dl>
             <form action={signOutAction} className="mt-5 border-t border-line pt-4">
-              <button type="submit" className="btn btn-secondary btn-small">
+              <SubmitButton
+                variant="secondary"
+                size="small"
+                pendingLabel="Keluar..."
+              >
                 Keluar dari akun ini
-              </button>
+              </SubmitButton>
             </form>
           </section>
         </div>

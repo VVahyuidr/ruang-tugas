@@ -154,7 +154,7 @@ export async function signUpAction(
     return {
       status: "success",
       message:
-        "Akun dibuat. Buka tautan konfirmasi yang kami kirim ke email Anda, lalu masuk.",
+        "Permintaan pendaftaran diterima. Jika email ini belum terdaftar, tautan konfirmasi sudah dikirim. Buka tautan itu lalu masuk.",
       values: { email: parsed.data.email },
     };
   }
@@ -242,7 +242,9 @@ export async function resetPasswordAction(
 }
 
 export async function signOutAction() {
-  const supabase = await createClient();
-  await supabase.auth.signOut();
+  if (hasSupabaseEnv()) {
+    const supabase = await createClient();
+    await supabase.auth.signOut();
+  }
   redirect("/login");
 }

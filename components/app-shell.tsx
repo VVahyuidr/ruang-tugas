@@ -4,7 +4,7 @@ import { signOutAction } from "@/app/actions/auth";
 import { MobileNav } from "@/components/mobile-nav";
 import { Nav } from "@/components/nav";
 import { ThemeToggle } from "@/components/theme-toggle";
-import { buttonClass } from "@/components/ui/button";
+import { SubmitButton } from "@/components/ui/submit-button";
 import type { SessionUser } from "@/lib/auth";
 import { formatLongDateId } from "@/lib/tasks/date";
 
@@ -63,12 +63,14 @@ export function AppShell({
             </div>
           </div>
           <form action={signOutAction}>
-            <button
-              type="submit"
-              className={buttonClass("secondary", "small", "w-full")}
+            <SubmitButton
+              variant="secondary"
+              size="small"
+              pendingLabel="Keluar..."
+              className="w-full"
             >
               Keluar
-            </button>
+            </SubmitButton>
           </form>
         </div>
       </aside>

@@ -4,6 +4,24 @@ import { getSupabaseEnv, hasSupabaseEnv } from "@/lib/env";
 
 const AUTH_ROUTES = ["/login", "/signup", "/forgot-password"];
 const PROTECTED_ROUTES = ["/dashboard", "/tasks", "/projects", "/settings"];
+const AUTH_CACHE_HEADERS = ["cache-control", "expires", "pragma"] as const;
+
+function redirectWithSession(url: URL, supabaseResponse: NextResponse) {
+  const redirectResponse = NextResponse.redirect(url);
+
+  supabaseResponse.cookies.getAll().forEach((cookie) => {
+    redirectResponse.cookies.set(cookie);
+  });
+
+  for (const name of AUTH_CACHE_HEADERS) {
+    const value = supabaseResponse.headers.get(name);
+    if (value) {
+      redirectResponse.headers.set(name, value);
+    }
+  }
+
+  return redirectResponse;
+}
 
 export async function updateSession(request: NextRequest) {
   if (!hasSupabaseEnv()) {
@@ -48,23 +66,18 @@ export async function updateSession(request: NextRequest) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/login";
     redirectUrl.search = "";
-    redirectUrl.searchParams.set("next", pathname);
-    const redirectResponse = NextResponse.redirect(redirectUrl);
-    supabaseResponse.cookies.getAll().forEach((cookie) => {
-      redirectResponse.cookies.set(cookie);
-    });
-    return redirectResponse;
+    redirectUrl.searchParams.set(
+      "next",
+      `${pathname}${request.nextUrl.search}`,
+    );
+    return redirectWithSession(redirectUrl, supabaseResponse);
   }
 
   if (isSignedIn && isAuthRoute) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = "/dashboard";
     redirectUrl.search = "";
-    const redirectResponse = NextResponse.redirect(redirectUrl);
-    supabaseResponse.cookies.getAll().forEach((cookie) => {
-      redirectResponse.cookies.set(cookie);
-    });
-    return redirectResponse;
+    return redirectWithSession(redirectUrl, supabaseResponse);
   }
 
   return supabaseResponse;
