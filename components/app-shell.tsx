@@ -77,7 +77,7 @@ export function AppShell({
 
       <div className="flex min-h-dvh flex-col">
         <header className="sticky top-0 z-30 border-b border-line bg-paper">
-          <div className="mx-auto flex min-h-[60px] w-full max-w-[1120px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
+          <div className="mx-auto flex min-h-15 w-full max-w-280 items-center justify-between gap-3 px-4 sm:px-6 lg:px-10">
             <div className="flex items-center gap-3 lg:hidden">
               <MobileNav user={user} />
               <Link
