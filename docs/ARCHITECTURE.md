@@ -4,6 +4,8 @@
 
 RuangTugas adalah aplikasi Next.js App Router dengan Supabase sebagai database dan penyedia autentikasi. Semua mutasi berjalan lewat Server Action. Semua pembacaan data berjalan di Server Component dengan klien Supabase yang membaca cookie sesi. Browser tidak pernah menerima service role key.
 
+Bila ada perbedaan rujukan, `docs/PRD.md` menjadi acuan fitur dan model data, `docs/DESIGN_SYSTEM.md` menjadi acuan visual, dan dokumen ini menjelaskan implementasi teknis yang mengikuti keduanya.
+
 Stack:
 
 - Next.js 16.5.2, App Router, React 19.3.1, TypeScript strict.
@@ -168,7 +170,7 @@ tasks (
 
 Enum:
 
-- `task_status`: todo, in_progress, done. Urutan ini dipakai untuk pengurutan status.
+- `task_status`: todo, in_progress, done. Urutan ini dipakai untuk label dan filter status.
 - `task_priority`: low, normal, high. Urutan naik ini membuat `order by priority desc` menempatkan high lebih dulu.
 - `project_color`: clay, olive, ink, sand. Nilai ini dipetakan ke token aksen, sukses, tinta, dan garis kuat.
 - `theme_preference`: system, light, dark.
@@ -195,7 +197,7 @@ Aturan turunan:
 
 ## 9. RLS dan kebijakan
 
-RLS aktif dan dipaksa pada `profiles`, `projects`, dan `tasks`.
+RLS aktif pada `profiles`, `projects`, dan `tasks`.
 
 | Tabel | Select | Insert | Update | Delete |
 | --- | --- | --- | --- | --- |

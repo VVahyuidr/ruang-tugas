@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   DEFAULT_TASK_FILTERS,
+  PRIORITY_LABELS,
+  PRIORITY_OPTIONS,
   hasActiveTaskFilters,
   parseTaskFilters,
 } from "@/lib/tasks/filters";
@@ -61,5 +63,17 @@ describe("hasActiveTaskFilters", () => {
     expect(
       hasActiveTaskFilters({ ...DEFAULT_TASK_FILTERS, priority: "normal" }),
     ).toBe(true);
+  });
+});
+
+describe("label prioritas", () => {
+  it("memakai normal sebagai nilai dan Sedang sebagai label", () => {
+    expect(PRIORITY_LABELS.normal).toBe("Sedang");
+    expect(PRIORITY_OPTIONS.map((option) => option.value)).toEqual([
+      "all",
+      "high",
+      "normal",
+      "low",
+    ]);
   });
 });

@@ -97,4 +97,4 @@ Semua tabel milik pengguna harus memiliki RLS. Pengguna hanya boleh membaca, mem
 
 ## 8. Rujukan visual
 
-Token warna, tipografi, layout, komponen, tema, dan gerak mengikuti `docs/DESIGN_SYSTEM.md`. Dokumen tersebut menetapkan Fraunces Variable, Instrument Sans Variable, palet kertas, tinta, dan bata, serta aturan kontras. Palet indigo dan font Geist tidak dipakai di proyek ini.
+Token warna, tipografi, layout, komponen, tema, dan gerak mengikuti `docs/DESIGN_SYSTEM.md` sebagai satu-satunya acuan visual. Dokumen tersebut menetapkan Fraunces Variable, Instrument Sans Variable, palet kertas, tinta, dan bata, serta aturan kontras.
