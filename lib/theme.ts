@@ -22,3 +22,10 @@ export function themeCookieOptions() {
 export function isThemePreference(value: unknown): value is ThemePreference {
   return value === "system" || value === "light" || value === "dark";
 }
+
+export function resolveThemePreference(
+  profileTheme: ThemePreference | null | undefined,
+  cookieTheme: "light" | "dark" | undefined,
+): ThemePreference {
+  return profileTheme ?? cookieTheme ?? "system";
+}

@@ -11,6 +11,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   THEME_COOKIE,
   parseThemeCookie,
+  resolveThemePreference,
   themeCookieOptions,
 } from "@/lib/theme";
 import {
@@ -55,7 +56,7 @@ async function syncThemeCookie(
     .eq("id", userId)
     .maybeSingle();
 
-  const theme = data?.theme ?? existing ?? "system";
+  const theme = resolveThemePreference(data?.theme, existing);
   cookieStore.set(THEME_COOKIE, theme, themeCookieOptions());
 }
 

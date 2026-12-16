@@ -3,6 +3,7 @@ import { escapeLikePattern } from "@/lib/tasks/search";
 import {
   isThemePreference,
   parseThemeCookie,
+  resolveThemePreference,
 } from "@/lib/theme";
 
 describe("escapeLikePattern", () => {
@@ -34,5 +35,21 @@ describe("isThemePreference", () => {
   it("menolak nilai lain", () => {
     expect(isThemePreference("sepia")).toBe(false);
     expect(isThemePreference(undefined)).toBe(false);
+  });
+});
+
+describe("preferensi tema setelah masuk", () => {
+  it("memakai tema profil setelah keluar lalu masuk kembali", () => {
+    expect(resolveThemePreference("dark", "light")).toBe("dark");
+    expect(resolveThemePreference("light", "dark")).toBe("light");
+  });
+
+  it("mempertahankan pilihan sistem dari profil", () => {
+    expect(resolveThemePreference("system", "dark")).toBe("system");
+  });
+
+  it("memakai cookie lama bila profil belum tersedia", () => {
+    expect(resolveThemePreference(undefined, "dark")).toBe("dark");
+    expect(resolveThemePreference(null, undefined)).toBe("system");
   });
 });
