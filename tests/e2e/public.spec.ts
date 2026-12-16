@@ -82,7 +82,7 @@ test("login menampilkan pesan validasi untuk isian kosong", async ({
   await page.goto("/login");
   await page.getByRole("button", { name: "Masuk", exact: true }).click();
 
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator("form").getByRole("alert")).toContainText(
     "Periksa kembali email dan kata sandi.",
   );
   await expect(page.locator("#email-error")).toHaveText("Email wajib diisi.");
@@ -115,7 +115,7 @@ test("daftar menampilkan pesan validasi per field", async ({
   await page.getByLabel("Kata sandi").fill("pendek");
   await page.getByRole("button", { name: "Buat akun", exact: true }).click();
 
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator("form").getByRole("alert")).toContainText(
     "Periksa kembali isian pendaftaran.",
   );
   await expect(page.locator("#displayName-error")).toHaveText(
@@ -143,7 +143,7 @@ test("lupa kata sandi menampilkan pesan validasi email", async ({
   await page.getByLabel("Email").fill("bukan-email");
   await page.getByRole("button", { name: "Kirim tautan", exact: true }).click();
 
-  await expect(page.getByRole("alert")).toContainText(
+  await expect(page.locator("form").getByRole("alert")).toContainText(
     "Masukkan email yang valid.",
   );
   await expect(page.locator("#email-error")).toHaveText(

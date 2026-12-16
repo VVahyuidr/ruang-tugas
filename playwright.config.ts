@@ -5,7 +5,7 @@ loadEnv({ path: ".env.local", quiet: true });
 loadEnv({ quiet: true });
 
 const configuredBaseURL = process.env.E2E_BASE_URL?.trim();
-const baseURL = configuredBaseURL || "http://127.0.0.1:3000";
+const baseURL = configuredBaseURL || "http://localhost:3000";
 const hasExternalServer = Boolean(configuredBaseURL);
 
 export default defineConfig({

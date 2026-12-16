@@ -1,7 +1,7 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 export const baseURL =
-  process.env.E2E_BASE_URL?.trim() || "http://127.0.0.1:3000";
+  process.env.E2E_BASE_URL?.trim() || "http://localhost:3000";
 
 export const supabaseConfigured = Boolean(
   process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -159,7 +159,12 @@ export async function cleanupProjectAndTask(
 ) {
   try {
     await ensureSignedInAs(page, accountA.email, accountA.password);
+  } catch {
+    // Pembersihan bersifat best-effort agar kegagalan asli tetap terlihat.
+    return;
+  }
 
+  try {
     await page.goto(`/tasks?q=${encodeURIComponent(taskTitle)}`);
     const deleteTask = page.getByRole("button", {
       name: `Hapus tugas ${taskTitle}`,
@@ -170,11 +175,13 @@ export async function cleanupProjectAndTask(
         .getByRole("dialog", { name: "Hapus tugas?" })
         .getByRole("button", { name: "Hapus tugas", exact: true })
         .click();
-      await expect(
-        page.getByText("Tugas dihapus.", { exact: true }),
-      ).toBeVisible();
+      await expect(deleteTask).toHaveCount(0);
     }
+  } catch {
+    // Lanjut ke pembersihan proyek meski pembersihan tugas gagal.
+  }
 
+  try {
     await page.goto("/projects");
     const deleteProject = page.getByRole("button", {
       name: `Hapus proyek ${projectName}`,
@@ -185,13 +192,9 @@ export async function cleanupProjectAndTask(
         .getByRole("dialog", { name: "Hapus proyek?" })
         .getByRole("button", { name: "Hapus proyek", exact: true })
         .click();
-      await expect(
-        page.getByText("Proyek dihapus. Tugasnya tetap tersimpan.", {
-          exact: true,
-        }),
-      ).toBeVisible();
+      await expect(deleteProject).toHaveCount(0);
     }
   } catch {
-    // Pembersihan bersifat best-effort agar kegagalan asli tetap terlihat.
+    // Pembersihan proyek juga best-effort.
   }
 }

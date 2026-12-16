@@ -111,7 +111,7 @@ Jangan commit `.env.local`. File tersebut sudah diabaikan Git. `.env.example` ha
 | `E2E_USER_B_PASSWORD` | Untuk Playwright akun | Kata sandi pengguna B untuk pemeriksaan isolasi data. |
 | `E2E_ALLOW_WRITES` | Untuk tes tulis | Harus bernilai `1` agar tes Playwright yang membuat atau menghapus data boleh berjalan. |
 | `E2E_TEST_PROJECT_REF` | Untuk tes tulis | Ref proyek Supabase khusus pengujian. Harus cocok dengan subdomain `NEXT_PUBLIC_SUPABASE_URL`. |
-| `E2E_BASE_URL` | Opsional | URL server yang sudah berjalan. Bila kosong, Playwright memakai atau menjalankan server di `http://127.0.0.1:3000`. |
+| `E2E_BASE_URL` | Opsional | URL server yang sudah berjalan. Bila kosong, Playwright memakai atau menjalankan server di `http://localhost:3000`. |
 
 Catatan keamanan:
 
@@ -197,11 +197,11 @@ Status ini mencerminkan pemeriksaan lokal saat README diperbarui pada 16 Desembe
 - `npm run typecheck`: lulus.
 - `npm run test`: 8 file, 60 tes lulus.
 - `npm run build`: lulus dengan Next.js 16.5.2.
-- `npm run test:e2e`: 21 tes lulus, 12 tes dilewati, 0 gagal.
-- `npm run test:db`: belum dapat dijalankan karena pasangan akun uji belum lengkap. Tes RLS belum terverifikasi.
+- `npm run test:e2e`: 33 tes lulus, 0 tes dilewati, 0 gagal. Tes tulis dijalankan ke proyek Supabase khusus pengujian dengan pembersihan data buatan tes sendiri.
+- `npm run test:db`: belum dijalankan pada pemeriksaan ini. Tes RLS belum terverifikasi.
 
-Tes Playwright yang lulus mencakup halaman auth, redirect rute terlindungi, validasi form, fokus keyboard, tema terang dan gelap, serta overflow horizontal pada 320, 375, 768, 1024, dan 1440 px.
+Tes Playwright yang lulus mencakup halaman auth, redirect rute terlindungi, validasi form, fokus keyboard, tema terang dan gelap, overflow horizontal pada 320, 375, 768, 1024, dan 1440 px, login dan layout workspace, navigasi desktop dan mobile, skip link, dialog proyek dan tugas, persistensi tema di pengaturan, alur proyek dan tugas, serta isolasi data pengguna A dan B.
 
-Tes yang dilewati mencakup login, layout workspace, navigasi desktop dan mobile, skip link, dialog, persistensi tema di pengaturan, alur proyek dan tugas, serta isolasi data pengguna A dan B. Alur autentikasi dan RLS belum boleh disebut terverifikasi sampai tes akun dijalankan.
+Jangan menyebut RLS terverifikasi sampai `npm run test:db` dijalankan dan lulus.
 
 `docs/RELEASE_CHECKLIST.md` memuat langkah lengkap untuk menyiapkan akun uji, memverifikasi migrasi, menjalankan smoke test, dan memeriksa kesiapan rilis lokal.

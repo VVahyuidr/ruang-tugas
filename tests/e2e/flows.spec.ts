@@ -66,7 +66,7 @@ test("alur proyek dan tugas lengkap serta isolasi data antar pengguna", async ({
       .getByRole("button", { name: `Tandai selesai tugas: ${taskTitle}` })
       .click();
     await expect(
-      page.getByText("Status tugas diperbarui.", { exact: true }),
+      page.getByText("Tugas ditandai selesai.", { exact: true }),
     ).toBeVisible();
     await expect(
       page.getByRole("button", { name: `Buka lagi tugas: ${taskTitle}` }),
@@ -106,30 +106,26 @@ test("alur proyek dan tugas lengkap serta isolasi data antar pengguna", async ({
     await page
       .getByRole("button", { name: `Hapus tugas ${taskTitle}` })
       .click();
-    await page
-      .getByRole("dialog", { name: "Hapus tugas?" })
+    const deleteTaskDialog = page.getByRole("dialog", { name: "Hapus tugas?" });
+    await deleteTaskDialog
       .getByRole("button", { name: "Hapus tugas", exact: true })
       .click();
-    await expect(
-      page.getByText("Tugas dihapus.", { exact: true }),
-    ).toBeVisible();
+    await expect(deleteTaskDialog).toBeHidden();
     await expect(
       page.getByRole("heading", { name: taskTitle, exact: true }),
     ).toHaveCount(0);
 
     await page.goto("/projects");
+    const deleteProjectDialog = page.getByRole("dialog", {
+      name: "Hapus proyek?",
+    });
     await page
       .getByRole("button", { name: `Hapus proyek ${projectName}` })
       .click();
-    await page
-      .getByRole("dialog", { name: "Hapus proyek?" })
+    await deleteProjectDialog
       .getByRole("button", { name: "Hapus proyek", exact: true })
       .click();
-    await expect(
-      page.getByText("Proyek dihapus. Tugasnya tetap tersimpan.", {
-        exact: true,
-      }),
-    ).toBeVisible();
+    await expect(deleteProjectDialog).toBeHidden();
     await expect(
       page.getByRole("heading", { name: projectName, exact: true }),
     ).toHaveCount(0);

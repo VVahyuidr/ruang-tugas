@@ -22,7 +22,7 @@ Jangan deploy dari checklist ini. Jalankan hanya di lingkungan lokal atau proyek
 - [ ] Isi `E2E_USER_A_*` dan `E2E_USER_B_*` hanya untuk proyek khusus pengujian.
 - [ ] Set `E2E_ALLOW_WRITES=1` hanya bila proyek yang dipakai benar-benar proyek khusus pengujian.
 - [ ] Isi `E2E_TEST_PROJECT_REF` dengan ref proyek khusus pengujian. Nilai ini harus cocok dengan subdomain `NEXT_PUBLIC_SUPABASE_URL`, jika tidak tes tulis tetap dilewati.
-- [ ] Biarkan `E2E_BASE_URL` kosong untuk memakai `http://127.0.0.1:3000`, atau isi dengan URL server lokal yang sudah berjalan.
+- [ ] Biarkan `E2E_BASE_URL` kosong untuk memakai `http://localhost:3000`, atau isi dengan URL server lokal yang sudah berjalan.
 - [ ] Periksa tidak ada kredensial yang tercetak di log, screenshot, issue, atau chat.
 
 ## 3. Supabase dan migrasi
@@ -147,10 +147,10 @@ npm run test:e2e -- tests/e2e/public.spec.ts tests/e2e/responsive.spec.ts tests/
 
 ## 9. Dokumentasi dan status yang harus jujur
 
-- [ ] `README.md` masih berupa scaffold `create-next-app` dan menyebut Geist serta `next/font`. Perbarui sebelum rilis agar sesuai Fraunces, Instrument Sans, Supabase, dan perintah proyek.
-- [ ] Catat bahwa `TEST_USER_*`, `E2E_USER_*`, dan `E2E_ALLOW_WRITES` kosong pada pemeriksaan terakhir.
-- [ ] Catat bahwa tes RLS, login, workspace, dialog, dan alur tulis belum dijalankan bila akun uji tidak tersedia.
-- [ ] Catat hasil `npm run test:e2e` yang sebenarnya, termasuk jumlah lulus, gagal, dan dilewati.
+- [ ] `README.md` menjelaskan stack dan perintah proyek, bukan scaffold `create-next-app`.
+- [ ] Catat status environment terakhir tanpa nilainya: akun uji A dan B serta variabel E2E tersedia; tes tulis hanya aktif untuk proyek Supabase khusus pengujian.
+- [ ] Catat bahwa `npm run test:db` belum dijalankan pada pemeriksaan terakhir, sehingga RLS belum terverifikasi.
+- [ ] Catat hasil `npm run test:e2e` yang sebenarnya, termasuk jumlah lulus, gagal, dan dilewati. Hasil terakhir: 33 lulus, 0 gagal, 0 dilewati.
 - [ ] Jangan menandai rilis siap produksi bila RLS atau alur autentikasi belum diuji.
 - [ ] Jangan menyimpan nilai environment di dokumen ini.
 
