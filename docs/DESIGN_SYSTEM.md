@@ -2,7 +2,7 @@
 
 ## 0. Status dokumen
 
-Design System ini adalah baseline yang disusun dari brief 8 tahap. Dokumen Design System resmi yang disebut akan dikirim setelah prompt tidak terdapat pada pesan maupun di repositori. Arah visual di bawah ini dipakai konsisten di seluruh aplikasi dan dapat diganti bila dokumen resmi tersedia.
+Dokumen ini adalah acuan visual utama untuk v1. `docs/PRD.md` merujuk ke sini untuk warna, tipografi, layout, komponen, dan tema. Bila dokumen resmi menyusul, revisi dicatat di sini agar tidak ada dua palet yang berjalan bersamaan.
 
 ## 1. Arah visual
 
@@ -22,7 +22,7 @@ Motif identitas: angka indeks bergaya serif miring (01, 02, 03) di samping label
 
 ## 2. Warna
 
-Palet inti: kertas, tinta, dan bata. Hijau lumut hanya dipakai sebagai warna status selesai, bukan warna merek.
+Palet inti: kertas, tinta, dan bata. Hijau lumut dipakai untuk status selesai dan salah satu penanda proyek, bukan warna merek.
 
 ### Terang
 
@@ -72,6 +72,7 @@ Aturan:
 1. Tidak ada gradien dekoratif. Warna membawa hierarki, bukan suasana.
 2. Merah bata tidak dipakai untuk semua elemen. Bila semua disorot, tidak ada yang disorot.
 3. Warna status selalu disertai teks atau bentuk, tidak pernah warna saja.
+4. Warna proyek memakai token bata, lumut, tinta, atau pasir sebagai titik penanda kecil. Nama proyek selalu tampil, sehingga warna bukan satu-satunya penanda.
 
 ## 3. Tipografi
 
@@ -144,8 +145,9 @@ Jarak vertikal antar bagian halaman: 32 px di ponsel, 40 px di desktop. Konten u
 ### Status dan prioritas
 
 - Status ditampilkan sebagai teks dengan titik kecil: Belum dikerjakan, Sedang dikerjakan, Selesai.
-- Prioritas tinggi memakai teks danger, sedang memakai ink, rendah memakai muted. Tidak ada tiga warna berbeda.
+- Prioritas tinggi memakai teks danger, prioritas `normal` memakai ink dan ditampilkan sebagai "Sedang", prioritas rendah memakai muted. Tidak ada tiga warna berbeda.
 - Penanda tenggat lewat memakai danger dan teks "Lewat tenggat".
+- Kartu proyek memakai titik warna dari `project_color` di samping nama. Warna adalah pelengkap, bukan pengganti label nama.
 
 ### Dialog
 

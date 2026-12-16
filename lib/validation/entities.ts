@@ -38,9 +38,11 @@ export const projectSchema = z.object({
     .min(1, { error: "Nama proyek wajib diisi." })
     .max(120, { error: "Nama proyek maksimal 120 karakter." }),
   description: optionalText(2000, "Deskripsi"),
-  color: z
-    .enum(PROJECT_COLORS, { error: "Warna proyek tidak dikenal." })
-    .default("clay"),
+  color: z.preprocess(
+    (value) =>
+      typeof value === "string" && value.trim() !== "" ? value : "clay",
+    z.enum(PROJECT_COLORS, { error: "Warna proyek tidak dikenal." }),
+  ),
 });
 
 export const taskSchema = z.object({
@@ -55,7 +57,8 @@ export const taskSchema = z.object({
     z.uuid({ error: "Proyek yang dipilih tidak valid." }).nullable(),
   ),
   status: z.enum(TASK_STATUSES, { error: "Status tugas tidak dikenal." }),
-  priority: z.enum(TASK_PRIORITIES, { error: "Prioritas tidak dikenal." }),  dueDate: z.preprocess(
+  priority: z.enum(TASK_PRIORITIES, { error: "Prioritas tidak dikenal." }),
+  dueDate: z.preprocess(
     emptyToNull,
     z
       .string()

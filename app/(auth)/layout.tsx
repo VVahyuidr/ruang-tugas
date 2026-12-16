@@ -32,7 +32,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
 
         <div className="max-w-md py-12">
           <p className="index-numeral">Meja kerja pribadi</p>
-          <h2 className="mt-4 font-display text-[2.5rem] font-medium leading-[1.1] tracking-tight">
+          <h2 className="mt-4 font-display text-[2.125rem] font-medium leading-[1.15] tracking-[-0.01em]">
             Kerja harian, ditata dengan tenang.
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-muted">

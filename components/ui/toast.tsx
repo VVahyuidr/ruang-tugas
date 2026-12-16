@@ -45,7 +45,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       setToasts((current) => [...current.slice(-2), { id, message, tone }]);
       timers.current.set(
         id,
-        setTimeout(() => dismiss(id), 4500),
+        setTimeout(() => dismiss(id), 4000),
       );
     },
     [dismiss],

@@ -82,9 +82,9 @@ components/
   settings/
   ui/
   app-shell.tsx
+  mobile-nav.tsx
   nav.tsx
   theme-toggle.tsx
-  toast.tsx
 lib/
   supabase/client.ts
   supabase/server.ts
@@ -92,7 +92,10 @@ lib/
   auth.ts
   env.ts
   database.types.ts
+  navigation.ts
+  theme.ts
   validation/
+  projects/
   tasks/
 proxy.ts
 supabase/migrations/
@@ -113,8 +116,8 @@ docs/
 - `SubmitButton`: memakai `useFormStatus` untuk status menunggu dan mencegah klik ganda.
 - `Field`, `Input`, `Textarea`, `Select`: label terlihat, `aria-describedby` untuk bantuan dan error.
 - `EmptyState`: membedakan belum ada data dan tidak ada hasil filter.
-- `TaskForm`, `TaskRow`, `TaskFilters`: CRUD dan filter tugas.
-- `ProjectForm`, `ProjectCard`: CRUD proyek.
+- `TaskForm`, `TaskRow`, `TaskFiltersBar`: CRUD dan filter tugas.
+- `ProjectForm`, `ProjectCard`: CRUD proyek dan penanda warna.
 - `AuthForm`: form masuk, daftar, lupa, dan reset dengan state loading, error, dan sukses.
 
 ## 6. Alur data
@@ -143,6 +146,7 @@ projects (
   user_id uuid not null references auth.users,
   name text not null,
   description text,
+  color project_color not null default 'clay',
   created_at timestamptz,
   updated_at timestamptz
 )
@@ -154,7 +158,7 @@ tasks (
   title text not null,
   description text,
   status task_status not null default 'todo',
-  priority task_priority not null default 'medium',
+  priority task_priority not null default 'normal',
   due_date date,
   completed_at timestamptz,
   created_at timestamptz,
@@ -165,11 +169,14 @@ tasks (
 Enum:
 
 - `task_status`: todo, in_progress, done. Urutan ini dipakai untuk pengurutan status.
-- `task_priority`: low, medium, high. Urutan naik ini membuat `order by priority desc` menempatkan high lebih dulu.
+- `task_priority`: low, normal, high. Urutan naik ini membuat `order by priority desc` menempatkan high lebih dulu.
+- `project_color`: clay, olive, ink, sand. Nilai ini dipetakan ke token aksen, sukses, tinta, dan garis kuat.
 - `theme_preference`: system, light, dark.
 
 Aturan turunan:
 
+- `due_at` pada PRD dipetakan ke `due_date date` karena v1 hanya meminta tanggal tenggat tanpa jam.
+- `projects.description` adalah field tambahan yang opsional. PRD hanya mewajibkan nama dan warna.
 - `completed_at` diisi saat status berubah menjadi done dan dikosongkan saat status lain.
 - `updated_at` diisi trigger pada setiap update.
 - Tugas yang proyeknya dihapus tetap ada dengan `project_id` null.
@@ -223,19 +230,20 @@ Skema Zod:
 - `signInSchema`: email valid, kata sandi wajib.
 - `forgotPasswordSchema`: email valid.
 - `resetPasswordSchema`: kata sandi baru dan konfirmasi harus sama.
-- `projectSchema`: nama 1 sampai 120, deskripsi maksimal 2000.
-- `taskSchema`: judul 1 sampai 200, deskripsi maksimal 5000, status dan prioritas enum, tanggal ISO valid atau null, project id UUID atau null.
-- `profileSchema`: nama 2 sampai 80 dan tema enum.
-- `taskFiltersSchema`: status, prioritas, proyek, tenggat, urutan, dan pencarian dengan fallback aman.
+- `projectSchema`: nama 1 sampai 120, deskripsi maksimal 2000, warna dari enum `project_color` dengan default `clay`.
+- `taskSchema`: judul 1 sampai 200, deskripsi maksimal 5000, status dan prioritas enum (`low`, `normal`, `high`), tanggal ISO valid atau null, project id UUID atau null.
+- `profileSchema`: nama 2 sampai 80.
+- `themeSchema`: tema `system`, `light`, atau `dark`.
+- `parseTaskFilters`: status, prioritas, proyek, tenggat, urutan, dan pencarian dengan fallback aman. Proyek hanya diterima bila berbentuk UUID.
 
 Pesan error dikembalikan per field. Pesan database mentah tidak ditampilkan ke pengguna.
 
 ## 11. Pengujian
 
-- Unit (Vitest): skema validasi, sanitasi redirect, parsing filter, pemetaan pengurutan, fungsi tanggal, dan escape pola `ilike`.
-- Database (Vitest): dua pengguna nyata pada Supabase. Memeriksa select, insert, update, dan delete lintas pengguna ditolak, serta tugas tidak dapat ditautkan ke proyek orang lain. Dilewati dengan pesan jelas bila environment tidak tersedia.
+- Unit (Vitest): `tests/unit` memeriksa skema validasi, sanitasi redirect, parsing filter, pemetaan pengurutan, fungsi tanggal, escape pola `ilike`, dan parsing cookie tema.
+- Database (Vitest): dua pengguna nyata pada Supabase. Memeriksa select, insert, update, dan delete lintas pengguna ditolak, warna proyek dari enum, prioritas `normal`, serta tugas tidak dapat ditautkan ke proyek orang lain. Dilewati dengan pesan jelas bila environment tidak tersedia.
 - End-to-end (Playwright): masuk, membuat proyek, membuat tugas, filter, ubah status, hapus, keluar, dan isolasi data antar pengguna. Setiap tes membuat data dengan akhiran unik dan membersihkannya sendiri.
-- Lint dan typecheck dijalankan pada setiap tahap. Build dijalankan dengan environment placeholder agar tidak membutuhkan proyek nyata.
+- Lint dan typecheck dijalankan pada setiap tahap. Build tidak membutuhkan kredensial nyata karena rute yang membaca sesi dirender dinamis. Bila build memerlukan variabel lingkungan, gunakan placeholder lokal di `.env.local`.
 
 ## 12. Kebutuhan konfigurasi eksternal
 

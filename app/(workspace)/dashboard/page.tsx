@@ -163,7 +163,7 @@ export default async function DashboardPage({
         ))}
       </section>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+      <div className="mt-8 grid gap-6 min-[900px]:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
         <section className="panel">
           <div className="flex items-baseline justify-between border-b border-line px-5 py-4">
             <h2 className="section-title">Fokus berikutnya</h2>

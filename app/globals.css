@@ -18,9 +18,9 @@
   --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces Variable", Georgia, "Times New Roman", serif;
 
-  --text-display: clamp(2rem, 1.55rem + 1.85vw, 2.625rem);
-  --text-display--line-height: 1.08;
-  --text-display--letter-spacing: -0.015em;
+  --text-display: 2.125rem;
+  --text-display--line-height: 1.15;
+  --text-display--letter-spacing: -0.01em;
   --text-title: 1.375rem;
   --text-title--line-height: 1.25;
   --text-body: 0.9375rem;
@@ -135,7 +135,7 @@
   }
 
   dialog::backdrop {
-    background-color: rgb(20 19 15 / 0.55);
+    background-color: rgb(20 19 15 / 0.4);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -398,9 +398,9 @@
   .display-title {
     font-family: "Fraunces Variable", Georgia, serif;
     font-weight: 500;
-    font-size: clamp(2rem, 1.55rem + 1.85vw, 2.625rem);
-    line-height: 1.08;
-    letter-spacing: -0.015em;
+    font-size: 2.125rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
   }
 
   .section-title {
@@ -436,7 +436,7 @@
   }
 
   .dialog-panel::backdrop {
-    background-color: rgb(20 19 15 / 0.55);
+    background-color: rgb(20 19 15 / 0.4);
   }
 
   .dialog-panel[data-size="wide"] {
