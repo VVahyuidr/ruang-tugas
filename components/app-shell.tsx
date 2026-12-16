@@ -106,12 +106,12 @@ export function AppShell({
         <main
           id="main"
           tabIndex={-1}
-          className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
+          className="mx-auto w-full max-w-280 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
         >
           {children}
         </main>
 
-        <footer className="mx-auto w-full max-w-[1120px] px-4 pb-8 sm:px-6 lg:px-10">
+        <footer className="mx-auto w-full max-w-280 px-4 pb-8 sm:px-6 lg:px-10">
           <p className="border-t border-line pt-4 text-[0.75rem] text-muted">
             RuangTugas. Data milik akun Anda, tidak dibagikan.
           </p>
