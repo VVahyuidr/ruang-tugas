@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { requireUser } from "@/lib/auth";
+import { getCurrentUser, requireUser } from "@/lib/auth";
 import type { ActionResult, FormState } from "@/lib/form-state";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -107,7 +107,13 @@ export async function deleteProjectAction(
   _previousState: ActionResult,
   formData: FormData,
 ): Promise<ActionResult> {
-  const user = await requireUser();
+  const user = await getCurrentUser();
+  if (!user) {
+    return {
+      status: "error",
+      message: "Sesi sudah berakhir. Masuk kembali untuk menghapus proyek.",
+    };
+  }
   const id = formData.get("id");
 
   if (typeof id !== "string" || !uuidSchema.safeParse(id).success) {

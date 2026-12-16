@@ -77,11 +77,19 @@ export function DeleteFeedbackProvider({
 
   const deleteAction = useCallback(
     async (id: string, formData: FormData) => {
-      const result = await action(initialActionResult, formData);
+      let result: ActionResult;
+
+      try {
+        result = await action(initialActionResult, formData);
+      } catch {
+        // Jaringan putus atau sesi kedaluwarsa bisa membuat action gagal tanpa hasil.
+        result = { status: "error", message: errorFallback };
+      }
+
       dispatch({ type: "result", targetId: id, result });
       return result;
     },
-    [action],
+    [action, errorFallback],
   );
 
   const clearError = useCallback((id: string) => {
