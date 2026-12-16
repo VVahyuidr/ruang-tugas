@@ -4,8 +4,9 @@ import { config as loadEnv } from "dotenv";
 loadEnv({ path: ".env.local", quiet: true });
 loadEnv({ quiet: true });
 
-const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:3000";
-const hasExternalServer = Boolean(process.env.E2E_BASE_URL);
+const configuredBaseURL = process.env.E2E_BASE_URL?.trim();
+const baseURL = configuredBaseURL || "http://127.0.0.1:3000";
+const hasExternalServer = Boolean(configuredBaseURL);
 
 export default defineConfig({
   testDir: "./tests/e2e",

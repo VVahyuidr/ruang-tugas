@@ -1,6 +1,7 @@
 import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
-export const baseURL = process.env.E2E_BASE_URL ?? "http://127.0.0.1:3000";
+export const baseURL =
+  process.env.E2E_BASE_URL?.trim() || "http://127.0.0.1:3000";
 
 export const supabaseConfigured = Boolean(
   process.env.NEXT_PUBLIC_SUPABASE_URL &&
@@ -37,10 +38,26 @@ export function requireAccounts() {
   );
 }
 
+function supabaseProjectRef() {
+  try {
+    return (
+      new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname.split(".")[0] ??
+      ""
+    );
+  } catch {
+    return "";
+  }
+}
+
 export function requireWrites() {
   test.skip(
     process.env.E2E_ALLOW_WRITES !== "1",
     "Tes menulis data dilewati. Set E2E_ALLOW_WRITES=1 hanya untuk proyek Supabase khusus pengujian.",
+  );
+  test.skip(
+    !process.env.E2E_TEST_PROJECT_REF ||
+      supabaseProjectRef() !== process.env.E2E_TEST_PROJECT_REF,
+    "E2E_TEST_PROJECT_REF belum diisi atau tidak cocok dengan NEXT_PUBLIC_SUPABASE_URL. Tes tulis hanya boleh ke proyek khusus pengujian.",
   );
 }
 
