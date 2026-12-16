@@ -15,6 +15,7 @@ export function DeleteProjectDialog({
       triggerLabel="Hapus"
       triggerVariant="quiet"
       triggerSize="small"
+      triggerAriaLabel={`Hapus proyek ${name}`}
       title="Hapus proyek?"
       description="Tugas tidak ikut terhapus."
     >

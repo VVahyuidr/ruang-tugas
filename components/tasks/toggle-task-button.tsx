@@ -12,11 +12,17 @@ type ToggleTaskButtonProps = {
 };
 
 export function ToggleTaskButton({ id, title, done }: ToggleTaskButtonProps) {
-  const [state, formAction] = useActionState(
+  const [state, formAction, pending] = useActionState(
     toggleTaskAction,
     initialActionResult,
   );
   const { showToast } = useToast();
+
+  const label = pending
+    ? `Menyimpan status tugas: ${title}`
+    : done
+      ? `Buka lagi tugas: ${title}`
+      : `Tandai selesai tugas: ${title}`;
 
   useEffect(() => {
     if (state.status === "success") {
@@ -32,17 +38,16 @@ export function ToggleTaskButton({ id, title, done }: ToggleTaskButtonProps) {
       <input type="hidden" name="id" value={id} />
       <button
         type="submit"
+        disabled={pending}
+        aria-busy={pending || undefined}
         className={[
           "flex h-6 w-6 items-center justify-center rounded-full border transition-colors",
+          "disabled:cursor-wait disabled:opacity-60",
           done
             ? "border-success bg-success text-paper"
             : "border-line-strong bg-surface text-transparent hover:border-accent hover:text-accent",
         ].join(" ")}
-        aria-label={
-          done
-            ? `Buka lagi tugas: ${title}`
-            : `Tandai selesai tugas: ${title}`
-        }
+        aria-label={label}
         aria-pressed={done}
       >
         <svg

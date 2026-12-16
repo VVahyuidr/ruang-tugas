@@ -19,6 +19,7 @@ export function DeleteTaskDialog({
       triggerLabel={triggerLabel}
       triggerVariant="quiet"
       triggerSize="small"
+      triggerAriaLabel={`Hapus tugas ${title}`}
       title="Hapus tugas?"
       description="Tindakan ini tidak bisa dibatalkan."
     >

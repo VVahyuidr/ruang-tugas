@@ -72,27 +72,31 @@ export async function updateThemeAction(
     return { status: "error", message: "Pilihan tema tidak dikenal." };
   }
 
-  const cookieStore = await cookies();
-  cookieStore.set(THEME_COOKIE, theme, themeCookieOptions());
-
   const user = await getCurrentUser();
   if (!user) {
-    return { status: "success" };
+    return {
+      status: "error",
+      message: "Sesi sudah berakhir. Masuk kembali untuk menyimpan tema.",
+    };
   }
 
   const supabase = await createClient();
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("profiles")
     .update({ theme })
-    .eq("id", user.id);
+    .eq("id", user.id)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
+  if (error || !data) {
     return {
       status: "error",
-      message:
-        "Tema berubah di perangkat ini, tetapi gagal disimpan ke profil. Coba lagi.",
+      message: "Tema belum tersimpan di profil. Coba lagi.",
     };
   }
+
+  const cookieStore = await cookies();
+  cookieStore.set(THEME_COOKIE, theme, themeCookieOptions());
 
   revalidatePath("/", "layout");
   return { status: "success" };

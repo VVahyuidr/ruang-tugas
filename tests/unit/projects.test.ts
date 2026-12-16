@@ -5,6 +5,7 @@ import {
   PROJECT_COLOR_OPTIONS,
   PROJECT_COLOR_VARS,
 } from "@/lib/projects/colors";
+import { summarizeProjectTasks } from "@/lib/projects/queries";
 
 describe("warna proyek", () => {
   it("mencakup seluruh nilai enum project_color", () => {
@@ -27,5 +28,28 @@ describe("warna proyek", () => {
     expect(PROJECT_COLOR_OPTIONS.map((option) => option.value)).toEqual([
       ...PROJECT_COLORS,
     ]);
+  });
+});
+
+describe("ringkasan tugas proyek", () => {
+  it("menghitung tugas aktif dan selesai per proyek", () => {
+    const counts = summarizeProjectTasks([
+      { project_id: "proyek-a", status: "todo" },
+      { project_id: "proyek-a", status: "in_progress" },
+      { project_id: "proyek-a", status: "done" },
+      { project_id: "proyek-b", status: "done" },
+    ]);
+
+    expect(counts.get("proyek-a")).toEqual({ activeCount: 2, doneCount: 1 });
+    expect(counts.get("proyek-b")).toEqual({ activeCount: 0, doneCount: 1 });
+  });
+
+  it("mengabaikan tugas tanpa proyek", () => {
+    const counts = summarizeProjectTasks([
+      { project_id: null, status: "todo" },
+      { project_id: null, status: "done" },
+    ]);
+
+    expect(counts.size).toBe(0);
   });
 });

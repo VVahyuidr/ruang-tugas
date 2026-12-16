@@ -15,6 +15,9 @@ type TaskFiltersProps = {
 
 export function TaskFiltersBar({ filters, projects }: TaskFiltersProps) {
   const active = hasActiveTaskFilters(filters);
+  const projectMissing =
+    filters.project !== "all" &&
+    !projects.some((project) => project.id === filters.project);
 
   return (
     <form
@@ -56,6 +59,9 @@ export function TaskFiltersBar({ filters, projects }: TaskFiltersProps) {
             defaultValue={filters.project}
           >
             <option value="all">Semua proyek</option>
+            {projectMissing ? (
+              <option value={filters.project}>Proyek tidak tersedia</option>
+            ) : null}
             {projects.map((project) => (
               <option key={project.id} value={project.id}>
                 {project.name}

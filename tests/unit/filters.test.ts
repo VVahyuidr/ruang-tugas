@@ -47,6 +47,26 @@ describe("parseTaskFilters", () => {
     expect(filters.due).toBe("all");
     expect(filters.sort).toBe("due");
   });
+
+  it("menerima seluruh pilihan tenggat dan urutan", () => {
+    for (const due of ["all", "overdue", "today", "week", "none"] as const) {
+      expect(parseTaskFilters({ due }).due).toBe(due);
+    }
+
+    for (const sort of [
+      "due",
+      "created",
+      "updated",
+      "priority",
+      "title",
+    ] as const) {
+      expect(parseTaskFilters({ sort }).sort).toBe(sort);
+    }
+  });
+
+  it("mengambil kata kunci pertama dari parameter ganda", () => {
+    expect(parseTaskFilters({ q: ["laporan", "rapat"] }).q).toBe("laporan");
+  });
 });
 
 describe("hasActiveTaskFilters", () => {

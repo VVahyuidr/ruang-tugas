@@ -14,6 +14,21 @@ function fail(context: string, error: { message: string }): never {
   throw new Error(`${context}: ${error.message}`);
 }
 
+function countOrFail(
+  result: { count: number | null; error: { message: string } | null },
+  context: string,
+) {
+  if (result.error) {
+    fail(context, result.error);
+  }
+
+  if (typeof result.count !== "number") {
+    throw new Error(`${context}: jumlah tidak tersedia.`);
+  }
+
+  return result.count;
+}
+
 export async function listTasks(
   supabase: Client,
   userId: string,
@@ -104,16 +119,10 @@ export async function getDashboardCounts(
       .lte("due_date", weekEnd),
   ]);
 
-  for (const result of [active, done, dueSoon]) {
-    if (result.error) {
-      fail("Gagal menghitung tugas", result.error);
-    }
-  }
-
   return {
-    active: active.count ?? 0,
-    done: done.count ?? 0,
-    dueSoon: dueSoon.count ?? 0,
+    active: countOrFail(active, "Gagal menghitung tugas aktif"),
+    done: countOrFail(done, "Gagal menghitung tugas selesai"),
+    dueSoon: countOrFail(dueSoon, "Gagal menghitung tenggat dekat"),
   };
 }
 

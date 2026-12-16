@@ -4,6 +4,7 @@ import { TaskDialog } from "@/components/tasks/task-dialog";
 import { PageHeader } from "@/components/ui/page-header";
 import { StatusLabel } from "@/components/ui/task-meta";
 import { requireUser } from "@/lib/auth";
+import { buildDashboardStats } from "@/lib/dashboard/summary";
 import type { Task } from "@/lib/database.types";
 import { listProjectOptions } from "@/lib/projects/queries";
 import { createClient } from "@/lib/supabase/server";
@@ -89,26 +90,7 @@ export default async function DashboardPage({
   const projectName = (task: Task) =>
     task.project_id ? (projectNames.get(task.project_id) ?? null) : null;
 
-  const stats = [
-    {
-      index: "01",
-      label: "Aktif",
-      value: counts.active,
-      note: "Belum selesai",
-    },
-    {
-      index: "02",
-      label: "Selesai",
-      value: counts.done,
-      note: "Sudah ditutup",
-    },
-    {
-      index: "03",
-      label: "Tujuh hari",
-      value: counts.dueSoon,
-      note: "Tenggat dekat",
-    },
-  ];
+  const stats = buildDashboardStats(counts);
 
   return (
     <>

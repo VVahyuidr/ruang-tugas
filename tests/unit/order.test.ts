@@ -25,6 +25,29 @@ describe("getTaskOrder", () => {
     }
   });
 
+  it("mengurutkan pembaruan dan pembuatan terbaru lebih dulu", () => {
+    expect(getTaskOrder("created")[0]).toEqual({
+      column: "created_at",
+      ascending: false,
+    });
+    expect(getTaskOrder("updated")[0]).toEqual({
+      column: "updated_at",
+      ascending: false,
+    });
+  });
+
+  it("mengurutkan judul naik dan tenggat lebih dulu pada prioritas", () => {
+    expect(getTaskOrder("title")[0]).toEqual({
+      column: "title",
+      ascending: true,
+    });
+    expect(getTaskOrder("priority")[1]).toEqual({
+      column: "due_date",
+      ascending: true,
+      nullsFirst: false,
+    });
+  });
+
   it("memakai urutan tenggat untuk nilai yang tidak dikenal", () => {
     expect(getTaskOrder("acak" as never)[0].column).toBe("due_date");
   });

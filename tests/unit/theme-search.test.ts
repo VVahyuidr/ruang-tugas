@@ -1,6 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { escapeLikePattern } from "@/lib/tasks/search";
-import { parseThemeCookie } from "@/lib/theme";
+import {
+  isThemePreference,
+  parseThemeCookie,
+} from "@/lib/theme";
 
 describe("escapeLikePattern", () => {
   it("mengosongkan wildcard dan backslash", () => {
@@ -18,5 +21,18 @@ describe("parseThemeCookie", () => {
     expect(parseThemeCookie("dark")).toBe("dark");
     expect(parseThemeCookie("system")).toBeUndefined();
     expect(parseThemeCookie(undefined)).toBeUndefined();
+  });
+});
+
+describe("isThemePreference", () => {
+  it("menerima ketiga preferensi tema", () => {
+    expect(isThemePreference("system")).toBe(true);
+    expect(isThemePreference("light")).toBe(true);
+    expect(isThemePreference("dark")).toBe(true);
+  });
+
+  it("menolak nilai lain", () => {
+    expect(isThemePreference("sepia")).toBe(false);
+    expect(isThemePreference(undefined)).toBe(false);
   });
 });

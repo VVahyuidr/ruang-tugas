@@ -22,10 +22,13 @@ export function ProjectDialog({
       triggerLabel={triggerLabel}
       triggerVariant={triggerVariant}
       triggerSize={triggerSize}
+      triggerAriaLabel={
+        project ? `${triggerLabel} proyek ${project.name}` : undefined
+      }
       title={project ? "Ubah proyek" : "Proyek baru"}
       description={
         project
-          ? "Perbarui nama atau deskripsi proyek."
+          ? "Perbarui nama, warna, atau deskripsi proyek."
           : "Beri nama yang mudah dikenali saat memilih proyek untuk tugas."
       }
     >

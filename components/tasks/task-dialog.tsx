@@ -24,6 +24,9 @@ export function TaskDialog({
       triggerLabel={triggerLabel}
       triggerVariant={triggerVariant}
       triggerSize={triggerSize}
+      triggerAriaLabel={
+        task ? `${triggerLabel} tugas ${task.title}` : undefined
+      }
       title={task ? "Ubah tugas" : "Tugas baru"}
       description={
         task

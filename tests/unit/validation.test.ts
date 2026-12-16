@@ -5,8 +5,10 @@ import {
   signInSchema,
 } from "@/lib/validation/auth";
 import {
+  profileSchema,
   projectSchema,
   taskSchema,
+  themeSchema,
 } from "@/lib/validation/entities";
 
 describe("projectSchema", () => {
@@ -15,6 +17,30 @@ describe("projectSchema", () => {
 
     expect(parsed.color).toBe("clay");
     expect(parsed.description).toBeNull();
+  });
+
+  it("memangkas nama proyek dan menerima field opsional yang kosong", () => {
+    const parsed = projectSchema.parse({
+      name: "  Rumah  ",
+      description: undefined,
+      color: undefined,
+    });
+
+    expect(parsed.name).toBe("Rumah");
+    expect(parsed.description).toBeNull();
+    expect(parsed.color).toBe("clay");
+  });
+
+  it("menolak nama proyek yang hanya berisi spasi", () => {
+    const result = projectSchema.safeParse({ name: "   ", description: "" });
+
+    if (result.success) {
+      throw new Error("Schema seharusnya gagal.");
+    }
+
+    expect(collectFieldErrors(result.error).name).toBe(
+      "Nama proyek wajib diisi.",
+    );
   });
 
   it("menerima warna dari enum project_color", () => {
@@ -58,6 +84,42 @@ describe("taskSchema", () => {
     expect(parsed.description).toBeNull();
   });
 
+  it("menerima field opsional yang tidak dikirim", () => {
+    const parsed = taskSchema.parse({
+      title: "Susun ringkasan",
+      description: undefined,
+      projectId: undefined,
+      status: "todo",
+      priority: "normal",
+      dueDate: undefined,
+    });
+
+    expect(parsed.description).toBeNull();
+    expect(parsed.projectId).toBeNull();
+    expect(parsed.dueDate).toBeNull();
+  });
+
+  it("memangkas judul dan menolak judul kosong", () => {
+    expect(taskSchema.parse({ ...baseTask, title: "  Rapat  " }).title).toBe(
+      "Rapat",
+    );
+
+    const result = taskSchema.safeParse({ ...baseTask, title: "   " });
+    if (result.success) {
+      throw new Error("Schema seharusnya gagal.");
+    }
+
+    expect(collectFieldErrors(result.error).title).toBe(
+      "Judul tugas wajib diisi.",
+    );
+  });
+
+  it("menerima tanggal kabisat yang valid", () => {
+    expect(
+      taskSchema.safeParse({ ...baseTask, dueDate: "2028-02-29" }).success,
+    ).toBe(true);
+  });
+
   it("menolak prioritas lama medium", () => {
     expect(
       taskSchema.safeParse({ ...baseTask, priority: "medium" }).success,
@@ -74,6 +136,46 @@ describe("taskSchema", () => {
     expect(
       taskSchema.safeParse({ ...baseTask, projectId: "proyek-1" }).success,
     ).toBe(false);
+  });
+});
+
+describe("profileSchema", () => {
+  it("memangkas nama tampilan yang valid", () => {
+    expect(profileSchema.parse({ displayName: "  Sari  " }).displayName).toBe(
+      "Sari",
+    );
+  });
+
+  it("menolak nama tampilan yang hanya berisi spasi", () => {
+    const result = profileSchema.safeParse({ displayName: "   " });
+
+    if (result.success) {
+      throw new Error("Schema seharusnya gagal.");
+    }
+
+    expect(collectFieldErrors(result.error).displayName).toBe(
+      "Nama minimal 2 karakter.",
+    );
+  });
+
+  it("menolak nama tampilan yang terlalu panjang", () => {
+    const result = profileSchema.safeParse({
+      displayName: "x".repeat(81),
+    });
+
+    expect(result.success).toBe(false);
+  });
+});
+
+describe("themeSchema", () => {
+  it("menerima ketiga pilihan tema", () => {
+    for (const theme of ["system", "light", "dark"] as const) {
+      expect(themeSchema.parse(theme)).toBe(theme);
+    }
+  });
+
+  it("menolak tema di luar pilihan", () => {
+    expect(themeSchema.safeParse("sepia").success).toBe(false);
   });
 });
 

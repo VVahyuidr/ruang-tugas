@@ -74,18 +74,22 @@ export function ThemeForm({ initialTheme }: { initialTheme: ThemePreference }) {
   }
 
   return (
-    <fieldset className="space-y-3">
+    <fieldset className="space-y-3" aria-busy={pending || undefined}>
       <legend className="sr-only">Pilihan tema</legend>
       {options.map((option) => (
         <label
           key={option.value}
-          className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-accent-soft"
+          className={[
+            "flex items-start gap-3 rounded-lg border border-line p-3 transition-colors has-[:checked]:border-accent has-[:checked]:bg-accent-soft",
+            pending ? "cursor-not-allowed opacity-60" : "cursor-pointer",
+          ].join(" ")}
         >
           <input
             type="radio"
             name="theme"
             value={option.value}
             checked={theme === option.value}
+            disabled={pending}
             onChange={() => choose(option.value)}
             className="mt-1 h-4 w-4 accent-[var(--accent)]"
           />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { buttonClass, type ButtonVariant } from "./button";
 
 type DialogRender = (api: { close: () => void }) => ReactNode;
@@ -16,8 +16,6 @@ type DialogProps = {
   children: DialogRender;
 };
 
-let dialogSequence = 0;
-
 export function Dialog({
   triggerLabel,
   triggerVariant = "secondary",
@@ -30,10 +28,8 @@ export function Dialog({
 }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const [titleId] = useState(() => {
-    dialogSequence += 1;
-    return `dialog-title-${dialogSequence}`;
-  });
+  const titleId = useId();
+  const descriptionId = useId();
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -85,6 +81,7 @@ export function Dialog({
         className="dialog-panel"
         data-size={size === "default" ? undefined : size}
         aria-labelledby={titleId}
+        aria-describedby={description ? descriptionId : undefined}
         onCancel={(event) => {
           event.preventDefault();
           setOpen(false);
@@ -97,7 +94,12 @@ export function Dialog({
                 {title}
               </h2>
               {description ? (
-                <p className="mt-1 text-[0.8125rem] text-muted">{description}</p>
+                <p
+                  id={descriptionId}
+                  className="mt-1 text-[0.8125rem] text-muted"
+                >
+                  {description}
+                </p>
               ) : null}
             </div>
             <button

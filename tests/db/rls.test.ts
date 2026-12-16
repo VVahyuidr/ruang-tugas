@@ -139,6 +139,43 @@ describe.skipIf(!configured)(`RLS RuangTugas (${reason})`, () => {
     expect(stillThere?.name).toBe(`${prefix} proyek privat`);
   });
 
+  it("mempertahankan tugas dan mengosongkan proyek saat proyek dihapus", async () => {
+    const { data: project, error: projectError } = await clientA
+      .from("projects")
+      .insert({ user_id: userAId, name: `${prefix} proyek dihapus` })
+      .select()
+      .single();
+
+    expect(projectError).toBeNull();
+
+    const { data: task, error: taskError } = await clientA
+      .from("tasks")
+      .insert({
+        user_id: userAId,
+        project_id: project!.id,
+        title: `${prefix} tugas tanpa proyek`,
+      })
+      .select()
+      .single();
+
+    expect(taskError).toBeNull();
+
+    const { error: deleteError } = await clientA
+      .from("projects")
+      .delete()
+      .eq("id", project!.id);
+    expect(deleteError).toBeNull();
+
+    const { data: remaining, error: remainingError } = await clientA
+      .from("tasks")
+      .select("id, project_id")
+      .eq("id", task!.id)
+      .single();
+
+    expect(remainingError).toBeNull();
+    expect(remaining?.project_id).toBeNull();
+  });
+
   it("mengizinkan pemilik mengelola tugas dan menolak pengguna lain", async () => {
     const { data: task, error } = await clientA
       .from("tasks")

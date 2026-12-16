@@ -1,5 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import type { Database, ProjectColor } from "@/lib/database.types";
+import type { Database, ProjectColor, Task } from "@/lib/database.types";
 
 type Client = SupabaseClient<Database>;
 
@@ -13,6 +13,33 @@ export type ProjectWithCounts = {
   activeCount: number;
   doneCount: number;
 };
+
+export function summarizeProjectTasks(
+  tasks: Pick<Task, "project_id" | "status">[],
+) {
+  const counts = new Map<string, { activeCount: number; doneCount: number }>();
+
+  for (const task of tasks) {
+    if (!task.project_id) {
+      continue;
+    }
+
+    const current = counts.get(task.project_id) ?? {
+      activeCount: 0,
+      doneCount: 0,
+    };
+
+    if (task.status === "done") {
+      current.doneCount += 1;
+    } else {
+      current.activeCount += 1;
+    }
+
+    counts.set(task.project_id, current);
+  }
+
+  return counts;
+}
 
 export async function listProjectsWithCounts(
   supabase: Client,
@@ -43,26 +70,7 @@ export async function listProjectsWithCounts(
     );
   }
 
-  const counts = new Map<string, { activeCount: number; doneCount: number }>();
-
-  for (const task of tasksResult.data ?? []) {
-    if (!task.project_id) {
-      continue;
-    }
-
-    const current = counts.get(task.project_id) ?? {
-      activeCount: 0,
-      doneCount: 0,
-    };
-
-    if (task.status === "done") {
-      current.doneCount += 1;
-    } else {
-      current.activeCount += 1;
-    }
-
-    counts.set(task.project_id, current);
-  }
+  const counts = summarizeProjectTasks(tasksResult.data ?? []);
 
   return (projectsResult.data ?? []).map((project) => ({
     ...project,

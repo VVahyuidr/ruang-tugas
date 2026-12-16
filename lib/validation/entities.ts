@@ -7,7 +7,9 @@ export const TASK_PRIORITIES = ["low", "normal", "high"] as const;
 export const THEMES = ["system", "light", "dark"] as const;
 
 const emptyToNull = (value: unknown) =>
-  typeof value === "string" && value.trim() === "" ? null : value;
+  value == null || (typeof value === "string" && value.trim() === "")
+    ? null
+    : value;
 
 const optionalText = (max: number, label: string) =>
   z.preprocess(

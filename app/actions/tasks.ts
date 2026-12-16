@@ -5,11 +5,7 @@ import { z } from "zod";
 import { requireUser } from "@/lib/auth";
 import type { ActionResult, FormState } from "@/lib/form-state";
 import { createClient } from "@/lib/supabase/server";
-import {
-  collectFieldErrors,
-  isTaskStatus,
-  taskSchema,
-} from "@/lib/validation/entities";
+import { collectFieldErrors, taskSchema } from "@/lib/validation/entities";
 
 const uuidSchema = z.uuid();
 
@@ -100,7 +96,7 @@ export async function saveTaskAction(
         ? existing.completed_at ?? new Date().toISOString()
         : null;
 
-    const { error } = await supabase
+    const { data: updated, error } = await supabase
       .from("tasks")
       .update({
         title: parsed.data.title,
@@ -112,12 +108,14 @@ export async function saveTaskAction(
         completed_at: completedAt,
       })
       .eq("id", id)
-      .eq("user_id", user.id);
+      .eq("user_id", user.id)
+      .select("id")
+      .maybeSingle();
 
-    if (error) {
+    if (error || !updated) {
       return {
         status: "error",
-        message: "Perubahan tugas belum tersimpan. Coba lagi.",
+        message: "Perubahan tugas belum tersimpan. Muat ulang lalu coba lagi.",
       };
     }
 
@@ -171,19 +169,21 @@ export async function toggleTaskAction(
   }
 
   const nextStatus = task.status === "done" ? "todo" : "done";
-  const { error } = await supabase
+  const { data: updated, error } = await supabase
     .from("tasks")
     .update({
       status: nextStatus,
       completed_at: nextStatus === "done" ? new Date().toISOString() : null,
     })
     .eq("id", id)
-    .eq("user_id", user.id);
+    .eq("user_id", user.id)
+    .select("id")
+    .maybeSingle();
 
-  if (error) {
+  if (error || !updated) {
     return {
       status: "error",
-      message: "Status tugas belum berubah. Coba lagi.",
+      message: "Status tugas belum berubah. Muat ulang lalu coba lagi.",
     };
   }
 
@@ -224,31 +224,4 @@ export async function deleteTaskAction(
 
   revalidateTaskViews();
   return { status: "success", message: "Tugas dihapus." };
-}
-
-export async function setTaskStatusAction(
-  id: string,
-  status: string,
-): Promise<ActionResult> {
-  const user = await requireUser();
-  if (!uuidSchema.safeParse(id).success || !isTaskStatus(status)) {
-    return { status: "error", message: "Status tugas tidak valid." };
-  }
-
-  const supabase = await createClient();
-  const { error } = await supabase
-    .from("tasks")
-    .update({
-      status,
-      completed_at: status === "done" ? new Date().toISOString() : null,
-    })
-    .eq("id", id)
-    .eq("user_id", user.id);
-
-  if (error) {
-    return { status: "error", message: "Status tugas belum berubah." };
-  }
-
-  revalidateTaskViews();
-  return { status: "success" };
 }
