@@ -1,10 +1,7 @@
 "use client";
 
-import { useActionState, useEffect } from "react";
-import { deleteProjectAction } from "@/app/actions/projects";
+import { useDeleteFeedback } from "@/components/ui/delete-feedback";
 import { SubmitButton } from "@/components/ui/submit-button";
-import { useToast } from "@/components/ui/toast";
-import { initialActionResult } from "@/lib/form-state";
 
 export function DeleteProjectForm({
   id,
@@ -15,32 +12,27 @@ export function DeleteProjectForm({
   name: string;
   onDone: () => void;
 }) {
-  const [state, formAction] = useActionState(
-    deleteProjectAction,
-    initialActionResult,
-  );
-  const { showToast } = useToast();
-
-  useEffect(() => {
-    if (state.status === "success") {
-      showToast(state.message ?? "Proyek dihapus.");
-      onDone();
-    }
-    if (state.status === "error") {
-      showToast(state.message ?? "Proyek belum bisa dihapus.", "error");
-    }
-  }, [state, showToast, onDone]);
+  const { deleteAction, errorFor } = useDeleteFeedback();
+  const error = errorFor(id);
 
   return (
-    <form action={formAction} className="space-y-4">
+    <form
+      action={async (formData) => {
+        const result = await deleteAction(id, formData);
+        if (result.status === "success") {
+          onDone();
+        }
+      }}
+      className="space-y-4"
+    >
       <input type="hidden" name="id" value={id} />
       <p className="text-sm text-muted">
         Proyek <span className="font-semibold text-ink">{name}</span> akan
         dihapus. Tugas di dalamnya tetap tersimpan dan menjadi tanpa proyek.
       </p>
-      {state.status === "error" ? (
+      {error ? (
         <p role="alert" className="text-[0.8125rem] font-medium text-danger">
-          {state.message}
+          {error}
         </p>
       ) : null}
       <div className="flex flex-wrap justify-end gap-2 border-t border-line pt-4">

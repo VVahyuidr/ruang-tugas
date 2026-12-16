@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { deleteProjectAction } from "@/app/actions/projects";
 import { ProjectCard } from "@/components/projects/project-card";
 import { ProjectDialog } from "@/components/projects/project-dialog";
+import { DeleteFeedbackProvider } from "@/components/ui/delete-feedback";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/auth";
@@ -17,7 +19,11 @@ export default async function ProjectsPage() {
   const projects = await listProjectsWithCounts(supabase, user.id);
 
   return (
-    <>
+    <DeleteFeedbackProvider
+      action={deleteProjectAction}
+      successFallback="Proyek dihapus. Tugasnya tetap tersimpan."
+      errorFallback="Proyek belum bisa dihapus."
+    >
       <PageHeader
         index="03"
         label="Proyek"
@@ -49,6 +55,6 @@ export default async function ProjectsPage() {
           }
         />
       )}
-    </>
+    </DeleteFeedbackProvider>
   );
 }

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { deleteTaskAction } from "@/app/actions/tasks";
 import { TaskDialog } from "@/components/tasks/task-dialog";
 import { TaskFiltersBar } from "@/components/tasks/task-filters-bar";
 import { TaskRow } from "@/components/tasks/task-row";
+import { DeleteFeedbackProvider } from "@/components/ui/delete-feedback";
 import { EmptyState } from "@/components/ui/empty-state";
 import { PageHeader } from "@/components/ui/page-header";
 import { requireUser } from "@/lib/auth";
@@ -43,7 +45,11 @@ export default async function TasksPage({ searchParams }: TasksPageProps) {
   const limited = total > tasks.length;
 
   return (
-    <>
+    <DeleteFeedbackProvider
+      action={deleteTaskAction}
+      successFallback="Tugas dihapus."
+      errorFallback="Tugas belum bisa dihapus."
+    >
       <PageHeader
         index="02"
         label="Tugas"
@@ -129,6 +135,6 @@ export default async function TasksPage({ searchParams }: TasksPageProps) {
           )}
         </div>
       )}
-    </>
+    </DeleteFeedbackProvider>
   );
 }

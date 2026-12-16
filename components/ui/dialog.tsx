@@ -13,6 +13,7 @@ type DialogProps = {
   title: string;
   description?: string;
   size?: "default" | "wide" | "nav";
+  onOpen?: () => void;
   children: DialogRender;
 };
 
@@ -24,6 +25,7 @@ export function Dialog({
   title,
   description,
   size = "default",
+  onOpen,
   children,
 }: DialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -69,7 +71,10 @@ export function Dialog({
       <button
         type="button"
         className={buttonClass(triggerVariant, triggerSize)}
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          onOpen?.();
+          setOpen(true);
+        }}
         aria-haspopup="dialog"
         aria-label={triggerAriaLabel}
       >

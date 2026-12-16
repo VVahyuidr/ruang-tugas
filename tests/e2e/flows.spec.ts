@@ -107,9 +107,35 @@ test("alur proyek dan tugas lengkap serta isolasi data antar pengguna", async ({
       .getByRole("button", { name: `Hapus tugas ${taskTitle}` })
       .click();
     const deleteTaskDialog = page.getByRole("dialog", { name: "Hapus tugas?" });
-    await deleteTaskDialog
-      .getByRole("button", { name: "Hapus tugas", exact: true })
+    const deleteTaskConfirm = deleteTaskDialog.getByRole("button", {
+      name: "Hapus tugas",
+      exact: true,
+    });
+
+    await deleteTaskDialog.locator('input[name="id"]').evaluate((input) => {
+      if (input instanceof HTMLInputElement) {
+        input.value = "00000000-0000-0000-0000-000000000000";
+      }
+    });
+    await deleteTaskConfirm.click();
+    const deleteError = "Tugas tidak dapat dihapus. Muat ulang lalu coba lagi.";
+    await expect(deleteTaskDialog.getByRole("alert")).toHaveText(deleteError);
+    await expect(
+      page.getByRole("status").getByText(deleteError, { exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: taskTitle, exact: true }),
+    ).toBeVisible();
+
+    await deleteTaskDialog.getByRole("button", { name: "Batal" }).click();
+    await expect(deleteTaskDialog).toBeHidden();
+    await page
+      .getByRole("button", { name: `Hapus tugas ${taskTitle}` })
       .click();
+    await deleteTaskConfirm.click();
+    await expect(
+      page.getByText("Tugas dihapus.", { exact: true }),
+    ).toBeVisible();
     await expect(deleteTaskDialog).toBeHidden();
     await expect(
       page.getByRole("heading", { name: taskTitle, exact: true }),
@@ -125,6 +151,11 @@ test("alur proyek dan tugas lengkap serta isolasi data antar pengguna", async ({
     await deleteProjectDialog
       .getByRole("button", { name: "Hapus proyek", exact: true })
       .click();
+    await expect(
+      page.getByText("Proyek dihapus. Tugasnya tetap tersimpan.", {
+        exact: true,
+      }),
+    ).toBeVisible();
     await expect(deleteProjectDialog).toBeHidden();
     await expect(
       page.getByRole("heading", { name: projectName, exact: true }),
