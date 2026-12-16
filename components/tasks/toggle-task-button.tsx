@@ -40,26 +40,31 @@ export function ToggleTaskButton({ id, title, done }: ToggleTaskButtonProps) {
         type="submit"
         disabled={pending}
         aria-busy={pending || undefined}
-        className={[
-          "flex h-6 w-6 items-center justify-center rounded-full border transition-colors",
-          "disabled:cursor-wait disabled:opacity-60",
-          done
-            ? "border-success bg-success text-paper"
-            : "border-line-strong bg-surface text-transparent hover:border-accent hover:text-accent",
-        ].join(" ")}
+        className="group -my-2.5 -ml-2.5 flex h-11 w-11 items-center justify-center rounded-full disabled:cursor-wait"
         aria-label={label}
         aria-pressed={done}
       >
-        <svg
-          viewBox="0 0 16 16"
-          className="h-3.5 w-3.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
+        <span
           aria-hidden="true"
+          className={[
+            "flex h-6 w-6 items-center justify-center rounded-full border transition-colors",
+            pending ? "opacity-60" : "",
+            done
+              ? "border-success bg-success text-paper"
+              : "border-line-strong bg-surface text-transparent group-hover:border-accent group-hover:text-accent",
+          ].join(" ")}
         >
-          <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+          <svg
+            viewBox="0 0 16 16"
+            className="h-3.5 w-3.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            <path d="M3 8.5 6.5 12 13 4.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </span>
       </button>
     </form>
   );

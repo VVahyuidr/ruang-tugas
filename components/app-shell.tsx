@@ -105,6 +105,7 @@ export function AppShell({
 
         <main
           id="main"
+          tabIndex={-1}
           className="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10"
         >
           {children}

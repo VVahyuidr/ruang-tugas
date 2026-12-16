@@ -97,6 +97,7 @@
     font-size: 0.9375rem;
     line-height: 1.6;
     font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
   }
 
   h1,

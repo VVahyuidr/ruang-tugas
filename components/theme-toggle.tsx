@@ -11,8 +11,9 @@ export function ThemeToggle() {
 
   function toggleTheme() {
     const root = document.documentElement;
+    const previous = root.dataset.theme;
     const current =
-      root.dataset.theme ??
+      previous ??
       (window.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
         : "light");
@@ -23,7 +24,11 @@ export function ThemeToggle() {
     startTransition(async () => {
       const result = await updateThemeAction(next);
       if (result.status === "error") {
-        root.dataset.theme = current;
+        if (previous === undefined) {
+          delete root.dataset.theme;
+        } else {
+          root.dataset.theme = previous;
+        }
         showToast(result.message ?? "Tema gagal diganti.", "error");
       }
     });
@@ -35,6 +40,7 @@ export function ThemeToggle() {
       className={buttonClass("secondary", "small")}
       onClick={toggleTheme}
       disabled={pending}
+      aria-busy={pending || undefined}
       aria-label="Ganti tema terang atau gelap"
     >
       <span
@@ -44,7 +50,7 @@ export function ThemeToggle() {
         <span className="h-full w-1/2 bg-current" />
         <span className="h-full w-1/2" />
       </span>
-      Ganti tema
+      <span className="hidden sm:inline">Ganti tema</span>
     </button>
   );
 }

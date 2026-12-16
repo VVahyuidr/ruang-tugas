@@ -244,7 +244,7 @@ Pesan error dikembalikan per field. Pesan database mentah tidak ditampilkan ke p
 
 - Unit (Vitest): `tests/unit` memeriksa skema validasi, sanitasi redirect, parsing filter, pemetaan pengurutan, fungsi tanggal, escape pola `ilike`, dan parsing cookie tema.
 - Database (Vitest): dua pengguna nyata pada Supabase. Memeriksa select, insert, update, dan delete lintas pengguna ditolak, warna proyek dari enum, prioritas `normal`, serta tugas tidak dapat ditautkan ke proyek orang lain. Dilewati dengan pesan jelas bila environment tidak tersedia.
-- End-to-end (Playwright): masuk, membuat proyek, membuat tugas, filter, ubah status, hapus, keluar, dan isolasi data antar pengguna. Setiap tes membuat data dengan akhiran unik dan membersihkannya sendiri.
+- End-to-end (Playwright): `tests/e2e` memeriksa halaman auth, redirect rute terlindungi, overflow horizontal pada 320, 375, 768, 1024, dan 1440 px, tema terang/gelap, fokus keyboard, validasi form, dialog, navigasi, serta alur proyek dan tugas. Tes yang butuh akun dilewati dengan pesan jelas bila `E2E_USER_A_*` atau `E2E_USER_B_*` kosong. Tes yang menulis data juga dilewati kecuali `E2E_ALLOW_WRITES=1`, memakai nama unik, dan membersihkan data buatannya sendiri. Screenshot disimpan di `test-results/`. `E2E_BASE_URL` dapat diarahkan ke server yang sudah berjalan; tanpa itu Playwright memakai atau menjalankan server di port 3000.
 - Lint dan typecheck dijalankan pada setiap tahap. Build tidak membutuhkan kredensial nyata karena rute yang membaca sesi dirender dinamis. Bila build memerlukan variabel lingkungan, gunakan placeholder lokal di `.env.local`.
 
 ## 12. Kebutuhan konfigurasi eksternal
@@ -256,7 +256,7 @@ Wajib diisi sendiri oleh pemilik proyek:
 3. Proyek Supabase dengan provider email aktif.
 4. Redirect URL: `http://localhost:3000/auth/confirm` dan URL produksi yang setara.
 5. Migrasi SQL dijalankan.
-6. Akun uji A dan B untuk tes RLS serta Playwright, beserta kredensial di `.env.local`.
+6. Akun uji A dan B untuk tes RLS (`TEST_USER_*`) serta Playwright (`E2E_USER_*`), beserta kredensial di `.env.local`. Tes Playwright yang menulis data memerlukan `E2E_ALLOW_WRITES=1` dan hanya boleh diarahkan ke proyek Supabase khusus pengujian.
 
 Tidak diperlukan dan tidak boleh dikirim ke chat: service role key, JWT secret, atau kata sandi database.
 

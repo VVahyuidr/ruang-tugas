@@ -154,8 +154,8 @@ export function TaskFiltersBar({ filters, projects }: TaskFiltersProps) {
           </select>
         </div>
 
-        <div className="flex items-end gap-2">
-          <button type="submit" className="btn btn-primary btn-small">
+        <div className="flex flex-wrap items-end gap-2">
+          <button type="submit" className="btn btn-primary">
             Terapkan filter
           </button>
           {active ? (
